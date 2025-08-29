@@ -730,12 +730,15 @@ header.main-header.transparent.sticky-fixed-top {
         transition-delay: 0.3s;
     }
 }
+.main-menu li a.active:before {
+    transform: scaleX(1);  /* hiện underline */
+}
 
 /*===================================================
     02 Hero Section
 ====================================================*/
 .hero-section {
-    background-image: url(../img/gradiant-bg-1.jpg);
+    background-image: url(/static-assets/images/gradiant-bg-1.jpg);
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
@@ -830,7 +833,7 @@ header.main-header.transparent.sticky-fixed-top {
 }
 
 .hero-elements > div:nth-child(1) {
-    background-image: url(../img/hero-element01.png);
+    background-image: url(/static-assets/images/hero-element01.png);
     background-position: left top;
     width: 50px;
     height: 55px;
@@ -840,7 +843,7 @@ header.main-header.transparent.sticky-fixed-top {
 }
 
 .hero-elements > div:nth-child(2) {
-    background-image: url(../img/hero-element02.png);
+    background-image: url(/static-assets/images/hero-element02.png);
     background-position: right top;
     width: 80px;
     height: 72px;
@@ -850,7 +853,7 @@ header.main-header.transparent.sticky-fixed-top {
 }
 
 .hero-elements > div:nth-child(3) {
-    background-image: url(../img/hero-element03.png);
+    background-image: url(/static-assets/images/hero-element03.png);
     background-position: right top;
     width: 70px;
     height: 53px;
@@ -860,7 +863,7 @@ header.main-header.transparent.sticky-fixed-top {
 }
 
 .hero-elements > div:nth-child(4) {
-    background-image: url(../img/hero-element04.png);
+    background-image: url(/static-assets/images/hero-element04.png);
     background-position: right bottom;
     width: 40px;
     height: 37px;
@@ -870,7 +873,7 @@ header.main-header.transparent.sticky-fixed-top {
 }
 
 .hero-elements > div:nth-child(5) {
-    background-image: url(../img/hero-element05.png);
+    background-image: url(/static-assets/images/hero-element05.png);
     background-position: left top;
     width: 60px;
     height: 52px;
@@ -955,7 +958,7 @@ header.main-header.transparent.sticky-fixed-top {
     03 App Hero Section
 ====================================================*/
 .app-hero {
-    background-image: url(../img/gradiant-bg-3.jpg);
+    background-image: url(/static-assets/images/gradiant-bg-3.jpg);
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
@@ -1192,7 +1195,7 @@ header.main-header.transparent.sticky-fixed-top {
     05 Tech Hero Section
 ====================================================*/
 .tech-hero {
-    background-image: url(../img/gradiant-bg-2.jpg);
+    background-image: url(/static-assets/images/gradiant-bg-2.jpg);
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
@@ -1289,7 +1292,9 @@ header.main-header.transparent.sticky-fixed-top {
 /*===================================================
     06 Sponsor Section
 ====================================================*/
-.sponsor-section {}
+.sponsor-section {
+    padding: 30px;
+}
 
 .sponsor-carousel {
     overflow: hidden;
@@ -1299,18 +1304,28 @@ header.main-header.transparent.sticky-fixed-top {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 5px 0;
+    padding: 15px 10px; /* Tăng padding để tạo khoảng cách đều */
+    height: 120px; /* Đặt chiều cao cố định cho tất cả slide */
 }
 
 .sponsor-carousel .swiper-slide img {
+    max-width: 140px; /* Giới hạn chiều rộng tối đa */
+    max-height: 80px; /* Giới hạn chiều cao tối đa */
+    width: auto; /* Giữ tỷ lệ khung hình */
+    height: auto; /* Giữ tỷ lệ khung hình */
+    object-fit: contain; /* Đảm bảo logo không bị méo */
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0.9; /* Độ trong suốt */
 }
 
 .sponsor-carousel .swiper-slide:hover img {
     cursor: pointer;
-    transform: translateY(-2px);
+    transform: translateY(-3px) scale(1.05); /* Thêm hiệu ứng scale */
+    filter: brightness(1); /* Sáng lên khi hover */
+    opacity: 1; /* Đậm hơn khi hover */
 }
 
+/* Variant cho SaaS home */
 .saas-home .sponsor-carousel {
     background-color: #191fb3;
     border-radius: 5px;
@@ -1318,11 +1333,38 @@ header.main-header.transparent.sticky-fixed-top {
     box-shadow: 0px 30px 50px 0px rgba(0, 9, 40, 0.1);
 }
 
+.saas-home .sponsor-carousel .swiper-slide img {
+    filter: brightness(1.2) contrast(1.1); /* Logo sáng hơn trên nền tối */
+    opacity: 0.9;
+}
+
+.saas-home .sponsor-carousel .swiper-slide:hover img {
+    filter: brightness(1.4) contrast(1.2);
+    opacity: 1;
+}
+
+/* Đảm bảo swiper wrapper căn giữa */
+.sponsor-carousel .swiper-wrapper {
+    align-items: center;
+}
+
+/* Responsive cho mobile */
+@media (max-width: 768px) {
+    .sponsor-carousel .swiper-slide {
+        height: 100px;
+        padding: 10px 5px;
+    }
+    
+    .sponsor-carousel .swiper-slide img {
+        max-width: 100px;
+        max-height: 60px;
+    }
+}
 /*===================================================
     07 Promo Section
 ====================================================*/
 .promo-section {
-    background-image: url(../img/geometric-bg01.png);
+    background-image: url(/static-assets/images/geometric-bg01.png);
     background-repeat: no-repeat;
     background-position: center center;
     background-size: 60%;
@@ -1622,7 +1664,7 @@ header.main-header.transparent.sticky-fixed-top {
 
 /* IT Solution Content Section */
 .it-content-img {
-    background-image: url(../img/bg-shape01.svg);
+    background-image: url(/static-assets/images/bg-shape01.svg);
     background-repeat: no-repeat;
     background-position: center center;
     width: 500px;
@@ -1630,7 +1672,7 @@ header.main-header.transparent.sticky-fixed-top {
 }
 
 .it-content-img.shape-2 {
-    background-image: url(../img/bg-shape02.svg);
+    background-image: url(/static-assets/images/bg-shape02.svg);
     background-size: 600px;
 }
 
@@ -1678,9 +1720,16 @@ header.main-header.transparent.sticky-fixed-top {
     border-radius: 5px;
     overflow: hidden;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 350px;
+    display: flex;
+    flex-direction: column;
 }
 
 .project-item .project-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -1694,7 +1743,7 @@ header.main-header.transparent.sticky-fixed-top {
     backdrop-filter: blur(5px);
     border-top-right-radius: 2px;
     padding: 20px 30px;
-    width: 90%;
+    width: calc(100% + 2px);
     position: absolute;
     left: -1px;
     bottom: -1px;
@@ -1732,7 +1781,11 @@ header.main-header.transparent.sticky-fixed-top {
     line-height: 24px;
     font-weight: 700;
     margin: 0;
-
+    min-height: 48px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .project-item .project-content .read-more {
@@ -2545,6 +2598,350 @@ header.main-header.transparent.sticky-fixed-top {
         flex-direction: column;
     }
 }
+/*===================================================
+    Team
+====================================================*/
+:root {
+    --primary-color: #3366ff;
+    --grey-color: #999;
+    --white-color: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-heading h2 {
+    font-size: 2.5rem;
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.section-heading span {
+    color: var(--primary-color);
+    position: relative;
+}
+
+/* Container chính */
+.team-section {
+    position: relative;
+    padding: 60px 0;
+}
+
+.team-carousel-wrapper {
+    position: relative;
+    overflow: visible !important;
+    padding: 0 20px;
+}
+
+.team-carousel {
+    overflow: hidden;
+    width: 100%;
+    margin: 0 0px; /* Tạo space cho nút mũi tên */
+}
+
+.carousel-wrapper {
+    display: flex;
+    gap: 30px;
+    padding: 20px 0;
+    transition: transform 0.5s ease;
+    width: fit-content;
+}
+
+.carousel-slide {
+    flex: 0 0 260px;
+    width: 260px;
+}
+
+/* Navigation Arrows - Đặt ở bên ngoài cards */
+.carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 2px solid #e0e0e0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.carousel-nav:hover {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 6px 20px rgba(51, 102, 255, 0.3);
+}
+
+.carousel-nav.prev {
+    left: -60px; /* Bên ngoài cards */
+}
+
+.carousel-nav.next {
+    right: -60px; /* Bên ngoài cards */
+}
+
+.carousel-nav svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Card styling */
+.team-card {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.team-card .card-image {
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    height: 250px;
+}
+
+.team-card .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.team-card:hover .card-image img {
+    transform: scale(1.05);
+}
+
+/* Content styling - đảm bảo chiều cao đồng đều */
+.team-card .card-content {
+    background-color: rgba(236, 238, 255, 0.6);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    border-top-right-radius: 2px;
+    padding: 20px 30px;
+    width: 90%;
+    position: absolute;
+    left: -1px;
+    bottom: -1px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.team-card:hover .card-content {
+    padding-bottom: 75px;
+}
+
+/* Tên thành viên - đảm bảo chiều cao đồng đều */
+.team-card .card-content h3 {
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    color: #333;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    word-wrap: break-word;
+    hyphens: auto;
+}
+
+/* Chức vụ - đảm bảo chiều cao đồng đều */
+.team-card .card-content h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.2;
+    position: relative;
+    padding-left: 20px;
+    color: #666;
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    word-wrap: break-word;
+    hyphens: auto;
+}
+
+.team-card .card-content h4:before {
+    background-color: var(--grey-color);
+    content: "";
+    width: 15px;
+    height: 1.5px;
+    border-radius: 2px;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Read more button */
+.team-card .card-content .read-more {
+    font-size: 20px;
+    border: 1px solid var(--grey-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    left: 30px;
+    bottom: -20px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: white;
+    color: var(--grey-color);
+    text-decoration: none;
+}
+
+.team-card .card-content .read-more:hover {
+    background-color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+.team-card:hover .card-content .read-more {
+    bottom: 20px;
+    visibility: visible;
+    opacity: 1;
+    transition-delay: .1s;
+}
+
+/* Animation cho smooth scrolling */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.team-card {
+    animation: slideIn 0.5s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .team-section .section-heading h2 {
+        font-size: 2rem;
+    }
+    
+    .carousel-nav {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .team-card .card-image {
+        height: 220px;
+    }
+    
+    .team-card .card-content {
+        min-height: 100px;
+        padding: 15px 20px;
+    }
+    
+    .team-card .card-content h3 {
+        font-size: 16px;
+        min-height: 40px;
+    }
+    
+    .team-card .card-content h4 {
+        font-size: 13px;
+        min-height: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .team-carousel-wrapper {
+        padding: 0 10px;
+    }
+    
+    .team-carousel {
+        margin: 0 20px;
+    }
+    
+    .carousel-nav {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .carousel-nav.prev {
+        left: -30px;
+    }
+    
+    .carousel-nav.next {
+        right: -30px;
+    }
+    
+    .carousel-wrapper {
+        gap: 20px;
+    }
+    
+    .carousel-slide {
+        flex: 0 0 100%;
+        min-width: auto;
+    }
+    
+    .section-heading h2 {
+        font-size: 1.8rem;
+    }
+    
+    .team-card .card-image {
+        height: 200px;
+    }
+    
+    .team-card .card-content h3 {
+        min-height: 36px;
+    }
+    
+    .team-card .card-content h4 {
+        min-height: 26px;
+    }
+}
 
 /*===================================================
     18 Testimonial Section
@@ -2803,6 +3200,174 @@ header.main-header.transparent.sticky-fixed-top {
 
     .testimonial-section .testimonial-carousel-wraper {
         width: 100%;
+    }
+}
+
+/* CSS mới cho Testimonial - Class names riêng */
+
+/* CSS mới cho Team Carousel với Navigation và Center Focus */
+
+/* Container chính */
+.team-carousel-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.team-slider {
+    overflow: hidden;
+}
+
+.team-slide-item {
+    text-align: center;
+    padding: 40px 20px;
+    transition: all 0.3s ease;
+}
+
+.team-slide-item:hover {
+    transform: translateY(-5px);
+}
+
+/* CSS cho phần ảnh team member */
+.team-member-photo {
+    width: 100%;
+    margin-bottom: 40px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.team-member-photo img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid #ffffff;
+    box-shadow: 0px 20px 50px rgba(0, 0, 0, 0.12);
+    transition: all 0.4s ease;
+}
+
+/* Hiệu ứng hover cho ảnh */
+.team-member-photo img:hover {
+    transform: scale(1.03);
+    box-shadow: 0px 25px 60px rgba(0, 0, 0, 0.18);
+}
+
+/* Thông tin member ở dưới ảnh */
+.team-member-info {
+    margin-top: 30px;
+}
+
+.team-member-info h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 12px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.team-member-info h4 {
+    font-size: 16px;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Animation cho active slide */
+.swiper-slide-active .team-member-photo img {
+    transform: scale(1.02);
+    box-shadow: 0px 30px 70px rgba(0, 0, 0, 0.15);
+}
+
+.swiper-slide-active .team-member-info h3,
+.swiper-slide-active .team-member-info h4 {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Initial state cho animation */
+.team-member-info h3,
+.team-member-info h4 {
+    opacity: 0.8;
+    transform: translateY(15px);
+    transition: all 0.5s ease;
+    transition-delay: 0.2s;
+}
+
+.team-member-info h4 {
+    transition-delay: 0.3s;
+}
+
+/* Pagination styling cho team carousel */
+.team-carousel-pagination {
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* Alternative: Ảnh hình chữ nhật nếu cần */
+.team-member-photo.rectangle-style img {
+    width: 350px;
+    height: 250px;
+    border-radius: 15px;
+}
+
+/* Responsive cho team section */
+@media (max-width: 992px) {
+    .team-member-photo img {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .team-member-info h3 {
+        font-size: 22px;
+    }
+    
+    .team-member-info h4 {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .team-member-photo img {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .team-member-info h3 {
+        font-size: 20px;
+    }
+    
+    .team-member-info h4 {
+        font-size: 14px;
+    }
+    
+    .team-slide-item {
+        padding: 30px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .team-member-photo img {
+        width: 180px;
+        height: 180px;
+        border-radius: 15px;
+    }
+    
+    .team-member-info h3 {
+        font-size: 18px;
+    }
+    
+    .team-member-info h4 {
+        font-size: 13px;
+    }
+    
+    .team-carousel-pagination {
+        margin-top: 40px;
     }
 }
 
@@ -3848,7 +4413,7 @@ header.main-header.transparent.sticky-fixed-top {
 
 /* IT Cta */
 .it-cta-wrap {
-    background-image: url(../img/gradiant-bg-4.jpg);
+    background-image: url(/static-assets/images/gradiant-bg-4.jpg);
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
@@ -3957,7 +4522,7 @@ header.main-header.transparent.sticky-fixed-top {
 }
 
 .contact-section {
-    background-image: url(../img/gradiant-bg-2.jpg);
+    background-image: url(/static-assets/images/gradiant-bg-2.jpg);
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
@@ -4049,7 +4614,7 @@ header.main-header.transparent.sticky-fixed-top {
     27 Footer Section
 ====================================================*/
 .footer-section {
-    background-image: url(../img/gradiant-bg-3.jpg);
+    background-image: url(/static-assets/images/gradiant-bg-3.jpg);
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
@@ -4177,7 +4742,7 @@ header.main-header.transparent.sticky-fixed-top {
 
 .subscribe-form .submit {
     background-color: #ffe484;
-    background-image: url(../img/paper-plane.svg);
+    background-image: url(/static-assets/images/paper-plane.svg);
     background-repeat: no-repeat;
     background-position: center center;
     background-size: 50px;
