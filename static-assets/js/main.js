@@ -448,6 +448,124 @@
         });
 
     });
+        // ===============================
+        //  PHẦN team
+        // ===============================
+        (function () {
+            var currentIndex = 0;
+            var wrapper = null;
+            var slides = null;
+            var totalSlides = 0;
+            var slideWidth = 310;
+            var autoPlayInterval = null;
+
+            function getSlidesPerView() {
+                var width = window.innerWidth;
+                if (width >= 1200) return 4;
+                if (width >= 992) return 3;
+                if (width >= 768) return 2;
+                return 1;
+            }
+
+            function updateCarousel() {
+                if (!wrapper) return;
+
+                var slidesPerView = getSlidesPerView();
+                var maxIndex = Math.max(0, totalSlides - slidesPerView);
+
+                if (currentIndex > maxIndex) {
+                    currentIndex = 0; // reset về slide đầu
+                }
+
+                var translateX = -currentIndex * slideWidth;
+                wrapper.style.transform = 'translateX(' + translateX + 'px)';
+
+                var prevBtn = document.querySelector('.carousel-nav.prev');
+                var nextBtn = document.querySelector('.carousel-nav.next');
+
+                if (prevBtn && nextBtn) {
+                    prevBtn.style.opacity = currentIndex === 0 ? '0.5' : '1';
+                    nextBtn.style.opacity = currentIndex >= maxIndex ? '0.5' : '1';
+                    prevBtn.style.pointerEvents = currentIndex === 0 ? 'none' : 'auto';
+                    nextBtn.style.pointerEvents = currentIndex >= maxIndex ? 'none' : 'auto';
+                }
+            }
+
+            // Nút bấm
+            window.scrollCarousel = function (direction) {
+                var slidesPerView = getSlidesPerView();
+                var maxIndex = Math.max(0, totalSlides - slidesPerView);
+
+                currentIndex += direction;
+
+                if (currentIndex < 0) {
+                    currentIndex = 0;
+                } else if (currentIndex > maxIndex) {
+                    currentIndex = 0; // quay về đầu
+                }
+
+                updateCarousel();
+            };
+
+            function startAutoPlay() {
+                if (autoPlayInterval) clearInterval(autoPlayInterval);
+                autoPlayInterval = setInterval(function () {
+                    currentIndex++;
+                    updateCarousel();
+                }, 3000); // tự lướt 3 giây
+            }
+
+            function initCarousel() {
+                wrapper = document.querySelector('.carousel-wrapper');
+                slides = document.querySelectorAll('.carousel-slide');
+                totalSlides = slides ? slides.length : 0;
+
+                if (wrapper && totalSlides > 0) {
+                    updateCarousel();
+                    startAutoPlay();
+
+                    window.addEventListener('resize', function () {
+                        updateCarousel();
+                    });
+                }
+            }
+
+            initCarousel();
+        })();
+
+
+        // ===============================
+        //  PHẦN SCROLL SPY MENU
+        // ===============================
+        (function () {
+            const sections = document.querySelectorAll("section"); // chỉ cần section thôi
+            const menuLinks = document.querySelectorAll(".main-menu li a");
+        
+            window.addEventListener("scroll", () => {
+                let current = "";
+        
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100; // offset sớm hơn 100px
+                    const sectionHeight = section.clientHeight;
+        
+                    if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                        current = section.getAttribute("id");
+                    }
+                });
+        
+                // Nếu scroll gần hết trang, active luôn section cuối
+                if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight) {
+                    current = sections[sections.length - 1].getAttribute("id");
+                }
+        
+                menuLinks.forEach(link => {
+                    link.classList.remove("active");
+                    if (link.getAttribute("href") === "#" + current) {
+                        link.classList.add("active");
+                    }
+                });
+            });
+        })();
 
 
 })(jQuery);
